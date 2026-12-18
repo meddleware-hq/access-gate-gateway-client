@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.26] - 2026-12-18
+
+### Added
+
+- `describeGatewayRefusal(e)` and `GatewayRefusalText`: the plain sentence and next step for a refusal by an access-gate gateway, found in a thrown error or its `cause` chain (the upload relay client's error with its parsed body, or a `ChallengeError`). Keyed by HTTP status and, for a 409, by the conflict code; message text is never matched, and an error that is not a gateway refusal (a storage node, a wallet rejection) gives `null` so the caller keeps its own words. `tests/refusal.test.ts` checks every outcome of the published conformance vectors in both body forms (FU-0280).
+
 ## [0.0.25] - 2026-12-12
 
 ### Added

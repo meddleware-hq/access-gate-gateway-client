@@ -21,6 +21,7 @@ src/
   challenge.ts  fetchChallenge
   proof.ts      personalMessage, buildAccessProof, encode/decodeAccessProof, gatewayOrigin, isNonce, isTransactionDigest
   contract.ts   gateway response contract (statuses, conflict codes, parseGatewayError)
+  refusal.ts    describeGatewayRefusal: the sentence and next step a tool shows for a refusal (table by status / conflict code)
 scripts/gen-vectors.mjs   generates vectors.json
 tests/                    vitest unit tests, incl. vectors.json verified with an independent verifier (@mysten/sui)
 ```

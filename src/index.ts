@@ -32,3 +32,6 @@ export type { PersonalMessageSigner } from './proof.js'
 // Step 3: understand the gateway's answer (statuses and conflict codes) without trusting an unknown code.
 export { GATEWAY_STATUS, GATEWAY_CONFLICT_CODES, parseGatewayError } from './contract.js'
 export type { GatewayConflictCode, GatewayErrorBody } from './contract.js'
+// Step 4: say it in plain words: the sentence and next step a tool shows for a refusal, found in a thrown error or its cause chain.
+export { describeGatewayRefusal } from './refusal.js'
+export type { GatewayRefusalText } from './refusal.js'
