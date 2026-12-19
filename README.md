@@ -2,12 +2,12 @@
 
 [![License: 0BSD](https://img.shields.io/badge/License-0BSD-blue.svg)](LICENSE)
 
-The client side of the [access-gate-gateway](https://github.com/meddleware-org/access-gate-gateway) wire protocol: fetch a
+The client side of the [access-gate-gateway](https://github.com/meddleware-hq/access-gate-gateway) wire protocol: fetch a
 challenge, derive the exact personal message a wallet signs, and encode the access proof a gateway
 verifies. Browser-safe, Node-friendly, **no runtime dependencies**.
 
 Building `access_gate` transactions (purchase, consume, gate admin) and reading gates, passes and the
-platform configuration: [`@meddleware/access-gate-client`](https://github.com/meddleware-org/access-gate-client).
+platform configuration: [`@meddleware/access-gate-client`](https://github.com/meddleware-hq/access-gate-client).
 
 ## Install
 
@@ -61,7 +61,7 @@ const token = await buildAccessProof({ address, challenge, sign, gateway, gateId
   UTF-8 without a byte-order mark, and JSON nested at most 127 levels with no unpaired surrogate escape and
   no number that overflows (`1e999`). Only whitespace at either end of the token is ignored.
 
-Both gateways in [access-gate-gateway](https://github.com/meddleware-org/access-gate-gateway) verify exactly this format;
+Both gateways in [access-gate-gateway](https://github.com/meddleware-hq/access-gate-gateway) verify exactly this format;
 `vectors.json` pins it, including the consume-digest rule (`txDigest`) and the status and body each gateway answers per outcome (`responses`) (`npm run gen:vectors` regenerates it, `npm run check:vectors` checks it is current).
 
 ## Development

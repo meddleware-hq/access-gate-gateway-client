@@ -8,7 +8,7 @@
   "license": "0BSD",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/meddleware-org/access-gate-gateway-client.git"
+    "url": "git+https://github.com/meddleware-hq/access-gate-gateway-client.git"
   },
   "keywords": [
     "sui",
