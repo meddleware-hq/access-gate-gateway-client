@@ -36,6 +36,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "prepublishOnly": "npm run build",
+    "check:versions": "node scripts/check-versions.mjs",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -45,6 +46,7 @@
     "check:vectors": "node scripts/gen-vectors.mjs | diff -q - vectors.json"
   },
   "devDependencies": {
+    "jsr": "0.16.1",
     "@mysten/sui": "^3.1.1",
     "@noble/curves": "^2.4.0",
     "@noble/hashes": "^2.4.0",
