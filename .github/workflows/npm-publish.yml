@@ -108,12 +108,16 @@ jobs:
   publish-jsr:
     name: JSR (@meddleware/access-gate-gateway-client)
     needs: verify
+    # A hosted runner: JSR's OIDC trust is for GitHub-hosted workflow runs.
     runs-on: ubuntu-latest
+    # Read the code, and ask GitHub for an OIDC token; no other permission, and no stored token.
     permissions:
       contents: read
       id-token: write  # JSR OIDC
     steps:
+      # Pinned by commit hash, as in the other jobs.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Node 26, the fleet baseline.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
@@ -126,6 +130,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           VERSION=$(node -p "require('./jsr.json').version")
+          # Compare without the leading v of the tag.
           if [ "${TAG#v}" != "$VERSION" ]; then
             echo "::error::tag ${TAG} does not match jsr.json version ${VERSION}"
             exit 1
@@ -134,6 +139,7 @@ jobs:
       - name: Publish to JSR (OIDC, idempotent)
         run: |
           VERSION=$(node -p "require('./jsr.json').version")
+          # A 200 from the JSR API means this version is already live.
           if curl -sf "https://api.jsr.io/scopes/meddleware/packages/access-gate-gateway-client/versions/${VERSION}" > /dev/null; then
             echo "::notice::access-gate-gateway-client ${VERSION} already published to JSR — skipping"
           else
