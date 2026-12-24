@@ -1,12 +1,14 @@
 # Node CI for the gateway client: install, dependency audit, type-check, lint, the vectors-are-current check, tests and the declaration build, on Node 26;
 # then the tests again on Node 24, the minimum the package declares (`engines`). It runs on every push to main and every pull request. The release workflow
-# (npm-publish.yml) repeats the checks on the tagged commit in its own `verify` job.
+# (npm-publish.yml) reads the result of this workflow for the tagged commit, and calls it (workflow_call) only when there is no green run.
 name: Node CI
 
 on:
   push:
     branches: ["main"]
   pull_request:
+  # The release workflow calls this file when the tagged commit has no green run of it (npm-publish.yml, the `ci` job).
+  workflow_call:
 
 # Read-only: CI needs nothing but the checkout.
 permissions:

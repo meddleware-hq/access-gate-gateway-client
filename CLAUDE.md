@@ -34,7 +34,7 @@ npm run check:vectors                                                       # ve
 npm audit --audit-level=high                                                # the dependency check (this repo does not use mw-audit-gate)
 ```
 
-Release: bump `version`, push, tag `v<version>`; `npm-publish.yml` re-runs the checks on the tagged commit and publishes with npm trusted publishing.
+Release: bump `version`, push, tag `v<version>`; `npm-publish.yml` reads the green CI run of the tagged commit (and runs the CI only when there is none), then publishes with npm trusted publishing.
 
 ---
 
